@@ -43,14 +43,14 @@ const socialLinks = [
 export const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* Green Dots */}
+      {/* Accent Dots */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {dots.map((dot) => (
           <div
             key={dot.id}
             className="absolute w-1.5 h-1.5 rounded-full opacity-60"
             style={{
-              backgroundColor: "#20B2A6",
+              backgroundColor: "var(--color-primary)",
               left: `${dot.left}%`,
               top: `${dot.top}%`,
               animation: `slow-drift ${dot.duration}s ease-in-out infinite`,
@@ -75,9 +75,9 @@ export const Hero = () => {
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
-                Solving <span className="font-serif italic font-normal text-white">real</span>
+                Solving <span className="font-serif italic font-normal text-foreground">real</span>
                 <br />
-                <span className="font-serif italic font-normal text-white">problems with</span>
+                <span className="font-serif italic font-normal text-foreground">problems with</span>
                 <br />
                 <span className="text-primary glow-text">code</span>.
               </h1>

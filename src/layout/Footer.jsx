@@ -1,4 +1,5 @@
-import { Github, Linkedin } from "lucide-react";
+import { useState } from "react";
+import { Github, Linkedin, Moon, Sun } from "lucide-react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/1ftekhar", label: "GitHub" },
@@ -18,6 +19,20 @@ const footerLinks = [
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || "dark"
+  );
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage unavailable (e.g. private mode): theme still applies for this visit.
+    }
+    setTheme(next);
+  };
 
   return (
     <footer className="py-12 border-t border-border">
@@ -58,8 +73,21 @@ export const Footer = () => {
             ))}
           </nav>
 
-          {/* Social Links */}
+          {/* Social Links & Theme Toggle */}
           <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
+            >
+              {theme === "dark" ? (
+                <Sun className="w-5 h-5" />
+              ) : (
+                <Moon className="w-5 h-5" />
+              )}
+            </button>
             {socialLinks.map((social) => (
               <a
                 key={social.label}
